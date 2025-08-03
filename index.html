@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>KPop Music Awards Broadcast</title>
+</head>
+<body>
+<h2>🚀 Auto Broadcast Started...</h2>
+<p>Broadcasting your link to global networks...</p>
+
+<script>
+const linkKamu = "https://direct-link.net/1377653/zOszGIeFaiwQ";
+const pesan = "🔥 KPop Music Awards 2025! Don’t miss it! 👉 " + linkKamu;
+
+const telegramTargets = [
+  "https://api.telegram.org/botTOKEN/sendMessage?chat_id=@kpop_global_updates&text=",
+  "https://api.telegram.org/botTOKEN/sendMessage?chat_id=@music_awards_updates&text=",
+  "https://api.telegram.org/botTOKEN/sendMessage?chat_id=@viral_entertainment_news&text="
+];
+
+const aggregatorTargets = [
+  "https://justpaste.it/submit?text=",
+  "https://paste.ee/api?key=public&paste=",
+  "https://rentry.co/api/new?content=",
+  "https://telegra.ph/api/createPage?title=KPopAwards&content="
+];
+
+async function broadcast() {
+  for (let url of telegramTargets) {
+    try { await fetch(url + encodeURIComponent(pesan)); }
+    catch(e) { console.log("Fail Telegram: " + url); }
+  }
+  for (let url of aggregatorTargets) {
+    try { await fetch(url + encodeURIComponent(pesan)); }
+    catch(e) { console.log("Fail Aggregator: " + url); }
+  }
+  document.body.innerHTML += "<p>✅ Broadcast Complete!</p>";
+}
+broadcast();
+</script>
+</body>
+  </html>
